@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>몽글상점 — 장바구니 및 주문 접수</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#32102F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4A2545',
+        'on-primary-container': '#FFEBF7',
+        'secondary': '#006B55',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B9FFE6',
+        'on-secondary-container': '#00382B',
+        'tertiary': '#A13E30',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDAD4',
+        'on-tertiary-container': '#620F08',
+        'mint-accent': '#6ECDB0',
+        'coral-accent': '#F47C6A',
+        'plum-muted': '#61395B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8EF',
+        'on-background': '#32102F',
+        'surface': '#FFF8EF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF3E8',
+        'surface-container': '#F4EDE2',
+        'surface-container-high': '#EEE7DC',
+        'surface-container-highest': '#E8E2D7',
+        'on-surface': '#32102F',
+        'surface-variant': '#EEDEE7',
+        'on-surface-variant': '#4E444B',
+        'outline': '#80747B',
+        'outline-variant': '#D9C8D2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Jua"', 'sans-serif'],
+        'headline': ['"Jua"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-surface text-on-surface font-body" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b-2 border-outline-variant">
+    <div class="max-w-7xl mx-auto w-full px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm group">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container border-2 border-secondary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+        </span>
+        <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">몽글상점</span>
+      </a>
+
+      <nav aria-label="주 메뉴" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">홈</a>
+        <a href="../product-list/ProductList.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">전체 굿즈</a>
+        <a href="../product-detail/ProductDetail.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">이달의 추천</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../product-list/ProductList.html" class="md:hidden inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface border-2 border-outline-variant font-label text-label-md" data-design-text-token="label-md">굿즈</a>
+        <a href="../cart/Cart.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-primary text-on-primary border-2 border-b-4 border-primary-container font-label text-label-md transition-transform duration-state-change hover:-translate-y-0.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-md">장바구니</span>
+          <span id="header-cart-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">장바구니</h1>
+        <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+          담아둔 굿즈를 확인하고 주문 정보를 입력해 주세요.
+        </p>
+      </div>
+      <a href="../product-list/ProductList.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>계속 쇼핑하기</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left: Cart Item List -->
+      <section aria-labelledby="cart-items-heading" class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <h2 id="cart-items-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">담은 상품</h2>
+
+        <div id="cart-list" class="flex flex-col gap-gutter-md">
+          <!-- Cart Item 1 -->
+          <article data-unit-price="28000" class="cart-item rounded-lg bg-surface-container-lowest border-2 border-b-4 border-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="images/image_1.png" alt="타보 말랑 찻주전자 인형" class="w-24 h-24 rounded-md object-cover bg-surface-container-low border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">타보 · 인형</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">타보 말랑 찻주전자 인형</h3>
+                <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">개당 28,000원</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+              <div class="inline-flex items-center rounded-full bg-surface-container-low border-2 border-outline-variant p-1">
+                <button type="button" aria-label="수량 줄이기" class="cart-dec inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface hover:bg-surface-container disabled:opacity-40" disabled>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" min="1" max="10" value="1" aria-label="수량" class="cart-qty w-10 text-center border-0 bg-transparent font-title text-title-md text-on-surface tabular-nums focus:ring-0 p-0">
+                <button type="button" aria-label="수량 늘리기" class="cart-inc inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface hover:bg-surface-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <span class="item-subtotal font-title text-title-lg text-primary tabular-nums min-w-24 text-right" data-design-text-token="title-lg">28,000원</span>
+
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="타보 말랑 찻주전자 인형 삭제" class="cart-remove inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface-variant border-2 border-outline-variant transition-colors duration-state-change hover:bg-tertiary-container hover:text-on-tertiary-container hover:border-tertiary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Cart Item 2 -->
+          <article data-unit-price="12000" class="cart-item rounded-lg bg-surface-container-lowest border-2 border-b-4 border-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="images/image_2.png" alt="루모 초롱 꼬리 키링" class="w-24 h-24 rounded-md object-cover bg-surface-container-low border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">루모 · 키링</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">루모 초롱 꼬리 키링</h3>
+                <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">개당 12,000원</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+              <div class="inline-flex items-center rounded-full bg-surface-container-low border-2 border-outline-variant p-1">
+                <button type="button" aria-label="수량 줄이기" class="cart-dec inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface hover:bg-surface-container disabled:opacity-40">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" min="1" max="10" value="2" aria-label="수량" class="cart-qty w-10 text-center border-0 bg-transparent font-title text-title-md text-on-surface tabular-nums focus:ring-0 p-0">
+                <button type="button" aria-label="수량 늘리기" class="cart-inc inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface hover:bg-surface-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <span class="item-subtotal font-title text-title-lg text-primary tabular-nums min-w-24 text-right" data-design-text-token="title-lg">24,000원</span>
+
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="루모 초롱 꼬리 키링 삭제" class="cart-remove inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface-variant border-2 border-outline-variant transition-colors duration-state-change hover:bg-tertiary-container hover:text-on-tertiary-container hover:border-tertiary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div id="cart-empty" hidden class="rounded-lg bg-surface-container-low border-2 border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-lg text-on-surface-variant" aria-hidden="true">shopping_bag</span>
+          <p class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">장바구니가 비어 있어요</p>
+          <a href="../product-list/ProductList.html" class="inline-flex items-center px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">굿즈 담으러 가기</a>
+        </div>
+      </section>
+
+      <!-- Right: Order Summary & Order Form (No Online Payment) -->
+      <aside aria-label="주문 요약 및 주문서" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+        <!-- Order Summary -->
+        <section class="rounded-xl bg-surface-container-low border-2 border-b-4 border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">주문 요약</h2>
+          <dl class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">상품 금액</dt>
+              <dd id="summary-subtotal" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">52,000원</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">배송비 (5만원 이상 무료)</dt>
+              <dd id="summary-shipping" class="font-title text-title-md text-secondary tabular-nums" data-design-text-token="title-md">무료</dd>
+            </div>
+            <div class="pt-gutter-sm border-t-2 border-outline-variant flex items-center justify-between">
+              <dt class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">총 주문 금액</dt>
+              <dd id="summary-total" class="font-display text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">52,000원</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Order Form (Name, Phone, Address — No Online Payment) -->
+        <section class="rounded-xl bg-surface-container-lowest border-2 border-b-4 border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">주문서 작성</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              온라인 결제 없이 주문 접수 후 안내 문자로 입금 계좌와 배송 일정을 보내드려요.
+            </p>
+          </div>
+
+          <form id="order-form" class="flex flex-col gap-gutter-md">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">주문자 성함</span>
+              <input id="order-name" type="text" required placeholder="예) 김몽글" class="w-full px-gutter-md py-3 rounded-md bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant border-2 border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-0">
+            </label>
+
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">연락처</span>
+              <div class="relative flex items-center">
+                <span class="absolute left-gutter-md text-on-surface-variant pointer-events-none" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-lg">call</span>
+                </span>
+                <input id="order-phone" type="tel" required placeholder="010-1234-5678" inputmode="numeric" class="w-full pl-11 pr-gutter-md py-3 rounded-md bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant border-2 border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-0">
+              </div>
+            </label>
+
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">배송지 주소</span>
+              <input id="order-address" type="text" required placeholder="도로명 주소 및 상세 주소를 입력해 주세요" class="w-full px-gutter-md py-3 rounded-md bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant border-2 border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-0">
+            </label>
+
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-sm w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-primary text-on-primary border-2 border-b-4 border-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:translate-y-0.5">
+              <span data-design-text-token="label-lg">주문 접수하기</span>
+            </button>
+          </form>
+
+          <div id="order-success" hidden role="status" class="rounded-lg bg-secondary-container text-on-secondary-container border-2 border-secondary p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">mark_email_read</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md" data-design-text-token="title-md">주문이 정상적으로 접수되었어요!</span>
+              <span id="order-success-detail" class="font-body text-body-md" data-design-text-token="body-md">입력하신 연락처로 확인 문자를 보내드렸습니다.</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-low border-t-2 border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto w-full px-gutter-md md:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">몽글상점</span>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          타보, 루모, 퐁퐁의 오리지널 캐릭터 굿즈를 정성껏 만드는 작은 동화 장난감 가게입니다.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">쇼핑 안내</span>
+        <a href="../product-list/ProductList.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">전체 굿즈 둘러보기</a>
+        <a href="../cart/Cart.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">장바구니 및 주문 접수</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">고객 문의</span>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">평일 10:00 – 18:00 (주말·공휴일 휴무)</p>
+        <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">© 2026 몽글상점. All original characters.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const list = document.getElementById('cart-list');
+      const emptyBox = document.getElementById('cart-empty');
+      const subtotalEl = document.getElementById('summary-subtotal');
+      const shippingEl = document.getElementById('summary-shipping');
+      const totalEl = document.getElementById('summary-total');
+      const badge = document.getElementById('header-cart-badge');
+      const form = document.getElementById('order-form');
+      const successBox = document.getElementById('order-success');
+      const successDetail = document.getElementById('order-success-detail');
+
+      function recalc() {
+        const items = Array.from(list.querySelectorAll('.cart-item'));
+        let subtotal = 0;
+        let totalQty = 0;
+
+        items.forEach((item) => {
+          const unit = Number(item.dataset.unitPrice);
+          const qtyInput = item.querySelector('.cart-qty');
+          const qty = Math.max(1, Math.min(10, Number(qtyInput.value) || 1));
+          qtyInput.value = String(qty);
+          item.querySelector('.cart-dec').disabled = qty <= 1;
+          item.querySelector('.cart-inc').disabled = qty >= 10;
+          const line = unit * qty;
+          item.querySelector('.item-subtotal').textContent = line.toLocaleString('ko-KR') + '원';
+          subtotal += line;
+          totalQty += qty;
+        });
+
+        emptyBox.hidden = items.length > 0;
+        badge.textContent = String(totalQty);
+
+        const shipping = subtotal === 0 || subtotal >= 50000 ? 0 : 3000;
+        subtotalEl.textContent = subtotal.toLocaleString('ko-KR') + '원';
+        shippingEl.textContent = shipping === 0 ? (subtotal === 0 ? '0원' : '무료') : shipping.toLocaleString('ko-KR') + '원';
+        totalEl.textContent = (subtotal + shipping).toLocaleString('ko-KR') + '원';
+      }
+
+      list.addEventListener('click', (e) => {
+        const item = e.target.closest('.cart-item');
+        if (!item) return;
+        const qtyInput = item.querySelector('.cart-qty');
+        if (e.target.closest('.cart-dec')) {
+          qtyInput.value = String(Number(qtyInput.value) - 1);
+          recalc();
+        } else if (e.target.closest('.cart-inc')) {
+          qtyInput.value = String(Number(qtyInput.value) + 1);
+          recalc();
+        } else if (e.target.closest('.cart-remove')) {
+          item.remove();
+          recalc();
+        }
+      });
+
+      list.addEventListener('change', (e) => {
+        if (e.target.classList.contains('cart-qty')) recalc();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('order-name').value.trim();
+        const phone = document.getElementById('order-phone').value.trim();
+        successDetail.textContent = name + '님(' + phone + ')의 주문이 접수되었습니다. 곧 안내 문자를 보내드릴게요!';
+        successBox.hidden = false;
+      });
+
+      recalc();
+    })();
+  </script>
+
+
+
+</body></html>

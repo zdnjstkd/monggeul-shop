@@ -1,0 +1,6 @@
+{
+  "name": "monggeul-shop",
+  "private": true,
+  "scripts": { "build": "tailwindcss -i src/input.css -o styles.css --minify" },
+  "devDependencies": { "@tailwindcss/forms": "^0.5.9", "tailwindcss": "^3.4.17" }
+}

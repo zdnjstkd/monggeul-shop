@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>몽글상점 — 오리지널 몬스터 굿즈 샵</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#32102F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4A2545',
+        'on-primary-container': '#FFEBF7',
+        'secondary': '#006B55',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B9FFE6',
+        'on-secondary-container': '#00382B',
+        'tertiary': '#A13E30',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDAD4',
+        'on-tertiary-container': '#620F08',
+        'mint-accent': '#6ECDB0',
+        'coral-accent': '#F47C6A',
+        'plum-muted': '#61395B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8EF',
+        'on-background': '#32102F',
+        'surface': '#FFF8EF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF3E8',
+        'surface-container': '#F4EDE2',
+        'surface-container-high': '#EEE7DC',
+        'surface-container-highest': '#E8E2D7',
+        'on-surface': '#32102F',
+        'surface-variant': '#EEDEE7',
+        'on-surface-variant': '#4E444B',
+        'outline': '#80747B',
+        'outline-variant': '#D9C8D2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Jua"', 'sans-serif'],
+        'headline': ['"Jua"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-surface text-on-surface font-body" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b-2 border-outline-variant">
+    <div class="max-w-7xl mx-auto w-full px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm group">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container border-2 border-secondary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+        </span>
+        <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">몽글상점</span>
+      </a>
+
+      <nav aria-label="주 메뉴" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../home/Home.html" aria-current="page" class="font-label text-label-lg text-primary underline decoration-2 underline-offset-8" data-design-text-token="label-lg">홈</a>
+        <a href="../product-list/ProductList.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">전체 굿즈</a>
+        <a href="../product-detail/ProductDetail.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">이달의 추천</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../product-list/ProductList.html" class="md:hidden inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface border-2 border-outline-variant font-label text-label-md" data-design-text-token="label-md">굿즈</a>
+        <a href="../cart/Cart.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-primary text-on-primary border-2 border-b-4 border-primary-container font-label text-label-md transition-transform duration-state-change hover:-translate-y-0.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-md">장바구니</span>
+          <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-section">
+
+    <!-- Hero Banner -->
+    <section aria-labelledby="hero-title" class="rounded-xl bg-surface-container-low border-2 border-b-4 border-outline-variant p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-tertiary-container text-on-tertiary-container border-2 border-tertiary font-label text-label-md" data-design-text-token="label-md">
+          오리지널 몬스터 장난감 가게
+        </span>
+        <h1 id="hero-title" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          포근한 몬스터 친구들이 기다리는 몽글상점
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+          찻주전자 달팽이 타보, 초롱 꼬리 오소리 루모, 단추 눈 찐빵 퐁퐁까지. 동화책 속에서 막 튀어나온 듯한 작은 굿즈들을 만나보세요.
+        </p>
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../product-list/ProductList.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary border-2 border-b-4 border-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:translate-y-0.5">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">toys</span>
+            <span data-design-text-token="label-lg">굿즈 구경하기</span>
+          </a>
+          <!-- COMPONENT: button-secondary -->
+          <a href="../product-detail/ProductDetail.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-secondary-container text-on-secondary-container border-2 border-b-4 border-secondary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:translate-y-0.5">
+            <span data-design-text-token="label-lg">타보 인형 보러가기</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="rounded-lg overflow-hidden border-2 border-outline-variant bg-surface-container-lowest">
+          <img src="images/image_1.png" alt="몽글상점의 오리지널 몬스터 삼총사 타보, 루모, 퐁퐁 일러스트" class="w-full aspect-[4/3] object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Chips -->
+    <section aria-labelledby="category-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h2 id="category-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">카테고리별 굿즈</h2>
+        <a href="../product-list/ProductList.html" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">전체 상품 보기</a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <!-- COMPONENT: chip-with-icon -->
+        <a href="../product-list/ProductList.html?category=plush" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-secondary-container text-on-secondary-container border-2 border-b-4 border-secondary font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pets</span>
+          <span data-design-text-token="label-lg">인형</span>
+        </a>
+
+        <a href="../product-list/ProductList.html?category=keyring" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container-lowest text-on-surface border-2 border-b-4 border-outline-variant font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-tertiary-container hover:text-on-tertiary-container hover:border-tertiary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">key</span>
+          <span data-design-text-token="label-lg">키링</span>
+        </a>
+
+        <a href="../product-list/ProductList.html?category=card" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container-lowest text-on-surface border-2 border-b-4 border-outline-variant font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-secondary-container hover:text-on-secondary-container hover:border-secondary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">style</span>
+          <span data-design-text-token="label-lg">카드</span>
+        </a>
+
+        <a href="../product-list/ProductList.html?category=figure" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container-lowest text-on-surface border-2 border-b-4 border-outline-variant font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-tertiary-container hover:text-on-tertiary-container hover:border-tertiary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">toys</span>
+          <span data-design-text-token="label-lg">피규어</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Character Friends Strip -->
+    <section aria-labelledby="characters-heading" class="flex flex-col gap-gutter-md">
+      <h2 id="characters-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">몽글상점 친구들</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container-lowest border-2 border-b-4 border-outline-variant h-full">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">타보</h3>
+            <span class="px-gutter-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">민트 달팽이</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            둥근 찻주전자 등껍질을 메고 다니는 느긋한 민트 달팽이. 따뜻한 차 한 잔의 여유를 좋아해요.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container-lowest border-2 border-b-4 border-outline-variant h-full">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">루모</h3>
+            <span class="px-gutter-md py-1 rounded-full bg-surface-variant text-primary font-label text-label-sm" data-design-text-token="label-sm">자두빛 오소리</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            꼬리 끝에 작은 초롱불을 달고 밤산책을 즐기는 자두빛 오소리. 길 잃은 별빛을 모아다 줘요.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container-lowest border-2 border-b-4 border-outline-variant h-full">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">퐁퐁</h3>
+            <span class="px-gutter-md py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">코랄 찐빵 몬스터</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            단추 눈이 반짝이는 따끈한 코랄빛 찐빵 친구. 기분이 좋으면 볼이 발그레하게 부풀어 올라요.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section aria-labelledby="featured-heading" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h2 id="featured-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">인기 추천 굿즈</h2>
+        <a href="../product-list/ProductList.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">
+          <span>더 많은 굿즈 보기</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- Product 1 -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col h-full p-gutter-md rounded-lg bg-surface-container-lowest border-2 border-b-4 border-outline-variant transition-transform duration-state-change hover:-translate-y-0.5">
+          <a href="../product-detail/ProductDetail.html" class="block aspect-square w-full rounded-md bg-surface-container-low overflow-hidden mb-gutter-md">
+            <img src="images/image_2.png" alt="타보 말랑 찻주전자 인형" class="w-full h-full object-cover">
+          </a>
+          <header class="flex flex-col gap-gutter-xs mb-gutter-md">
+            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">타보 · 인형</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              <a href="../product-detail/ProductDetail.html" class="hover:underline">타보 말랑 찻주전자 인형</a>
+            </h3>
+          </header>
+          <footer class="mt-auto flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">28,000원</span>
+            <a href="../product-detail/ProductDetail.html" class="inline-flex items-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">보기</a>
+          </footer>
+        </article>
+
+        <!-- Product 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col h-full p-gutter-md rounded-lg bg-surface-container-lowest border-2 border-b-4 border-outline-variant transition-transform duration-state-change hover:-translate-y-0.5">
+          <a href="../product-detail/ProductDetail.html" class="block aspect-square w-full rounded-md bg-surface-container-low overflow-hidden mb-gutter-md">
+            <img src="images/image_3.png" alt="루모 초롱 꼬리 키링" class="w-full h-full object-cover">
+          </a>
+          <header class="flex flex-col gap-gutter-xs mb-gutter-md">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">루모 · 키링</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              <a href="../product-detail/ProductDetail.html" class="hover:underline">루모 초롱 꼬리 키링</a>
+            </h3>
+          </header>
+          <footer class="mt-auto flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">12,000원</span>
+            <a href="../product-detail/ProductDetail.html" class="inline-flex items-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">보기</a>
+          </footer>
+        </article>
+
+        <!-- Product 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col h-full p-gutter-md rounded-lg bg-surface-container-lowest border-2 border-b-4 border-outline-variant transition-transform duration-state-change hover:-translate-y-0.5">
+          <a href="../product-detail/ProductDetail.html" class="block aspect-square w-full rounded-md bg-surface-container-low overflow-hidden mb-gutter-md">
+            <img src="images/image_4.png" alt="퐁퐁 단추눈 찐빵 쿠션 인형" class="w-full h-full object-cover">
+          </a>
+          <header class="flex flex-col gap-gutter-xs mb-gutter-md">
+            <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">퐁퐁 · 인형</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              <a href="../product-detail/ProductDetail.html" class="hover:underline">퐁퐁 단추눈 찐빵 인형</a>
+            </h3>
+          </header>
+          <footer class="mt-auto flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">24,000원</span>
+            <a href="../product-detail/ProductDetail.html" class="inline-flex items-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">보기</a>
+          </footer>
+        </article>
+
+        <!-- Product 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col h-full p-gutter-md rounded-lg bg-surface-container-lowest border-2 border-b-4 border-outline-variant transition-transform duration-state-change hover:-translate-y-0.5">
+          <a href="../product-detail/ProductDetail.html" class="block aspect-square w-full rounded-md bg-surface-container-low overflow-hidden mb-gutter-md">
+            <img src="images/image_5.png" alt="몽글 삼총사 미니 피규어 세트" class="w-full h-full object-cover">
+          </a>
+          <header class="flex flex-col gap-gutter-xs mb-gutter-md">
+            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">삼총사 · 피규어</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              <a href="../product-detail/ProductDetail.html" class="hover:underline">몽글 삼총사 미니 피규어</a>
+            </h3>
+          </header>
+          <footer class="mt-auto flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">36,000원</span>
+            <a href="../product-detail/ProductDetail.html" class="inline-flex items-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">보기</a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-low border-t-2 border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto w-full px-gutter-md md:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-display text-headline-md text-primary" data-design-text-token="headline-md">몽글상점</span>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          타보, 루모, 퐁퐁의 오리지널 캐릭터 굿즈를 정성껏 만드는 작은 동화 장난감 가게입니다.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">쇼핑 안내</span>
+        <a href="../product-list/ProductList.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">전체 굿즈 둘러보기</a>
+        <a href="../cart/Cart.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">장바구니 및 주문 접수</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">고객 문의</span>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">평일 10:00 – 18:00 (주말·공휴일 휴무)</p>
+        <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">© 2026 몽글상점. All original characters.</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>
